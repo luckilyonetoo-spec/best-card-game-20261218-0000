@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — a card duel of four suits</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <!-- opponent row -->
+  <header id="foe-row">
+    <div class="plate" id="foe-plate">
+      <div class="portrait" id="foe-portrait" aria-hidden="true"></div>
+      <div class="plate-text">
+        <div class="plate-name">THE CINDER WARDEN</div>
+        <div class="hpbar"><div class="hpfill foe" id="foe-hp-fill"></div><span class="hpnum" id="foe-hp-num">30 / 30</span></div>
+        <div class="plate-sub"><span class="shield-chip" id="foe-shield">🛡 0</span><span class="deck-chip" id="foe-deck">Deck 24</span></div>
+      </div>
+    </div>
+    <div id="foe-hand" aria-label="Opponent hand"></div>
+    <div id="round-box">
+      <div id="round-label">ROUND 1</div>
+      <div id="turn-label">Your move</div>
+    </div>
+  </header>
+
+  <!-- battlefield -->
+  <main id="field">
+    <div id="field-ring" aria-hidden="true"></div>
+    <div id="played-row"></div>
+    <div id="banner" class="hidden"></div>
+    <div id="log-line">Play cards, then end your turn.</div>
+    <div id="floaters" aria-hidden="true"></div>
+  </main>
+
+  <!-- player row -->
+  <footer id="hero-row">
+    <div class="plate" id="hero-plate">
+      <div class="portrait" id="hero-portrait" aria-hidden="true"></div>
+      <div class="plate-text">
+        <div class="plate-name">YOU · EMBER DUELIST</div>
+        <div class="hpbar"><div class="hpfill hero" id="hero-hp-fill"></div><span class="hpnum" id="hero-hp-num">30 / 30</span></div>
+        <div class="plate-sub"><span class="shield-chip" id="hero-shield">🛡 0</span><span class="deck-chip" id="hero-deck">Deck 24</span></div>
+      </div>
+    </div>
+    <div id="energy-box">
+      <div id="energy-orbs"></div>
+      <div id="energy-label">ENERGY 3</div>
+    </div>
+    <div id="hero-hand" aria-label="Your hand"></div>
+    <div id="controls">
+      <button id="end-turn" type="button">END TURN ⏎</button>
+      <button id="mute" type="button" title="Sound on/off (M)">♪</button>
+    </div>
+  </footer>
+  <div id="hint-line">Click a card to play it · keys 1–7 play · Enter ends turn · same-suit cards in one turn build a COMBO</div>
+
+  <!-- title overlay -->
+  <section id="title-screen" class="overlay">
+    <div id="title-cards" aria-hidden="true"></div>
+    <h1 id="game-title">EMBERFALL<span>DUEL</span></h1>
+    <p id="title-tag">A card duel of four suits against the Cinder Warden.</p>
+    <div id="how-to">
+      <div class="how"><b>⚔ Play cards</b><span>Spend energy to strike. Power is damage; the orb is the cost.</span></div>
+      <div class="how"><b>🔥 Suit wheel</b><span>Ember burns Thorn · Thorn drinks Tide · Tide douses Star · Star outshines Ember. Winning suit: +3 power.</span></div>
+      <div class="how"><b>✦ Combo</b><span>Play 2+ cards of one suit in a turn for bonus damage. Drop the Warden to 0 HP before he drops you.</span></div>
+    </div>
+    <button id="start-btn" type="button">⚔ &nbsp;START THE DUEL</button>
+    <div id="title-keys">Mouse + keyboard · 1–7 play a card · Enter end turn · M sound</div>
+  </section>
+
+  <!-- end overlay -->
+  <section id="end-screen" class="overlay hidden">
+    <div id="end-cards" aria-hidden="true"></div>
+    <h1 id="end-title">VICTORY</h1>
+    <p id="end-tag">The Warden's cinders scatter to the wind.</p>
+    <div id="end-stats"></div>
+    <button id="again-btn" type="button">↻ &nbsp;DUEL AGAIN</button>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
